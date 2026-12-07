@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie House - Watch & Download</title>
+    <script src="https://telegram.org"></script>
+    <script src="https://libtl.com" data-zone="12445654" data-sdk="show_12445654"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; text-align: center; padding: 20px; margin: 0; }
+        .card { background: #1e1e1e; border-radius: 15px; padding: 25px; max-width: 400px; margin: 30px auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { color: #ff9800; margin-bottom: 10px; }
+        p { color: #cccccc; font-size: 15px; line-height: 1.5; }
+        .btn { display: inline-block; width: 100%; padding: 15px; margin-top: 20px; font-size: 16px; font-weight: bold; color: white; background: #e50914; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; box-sizing: border-box; }
+        .btn-green { background: #28a745; display: none; }
+        .loader { margin-top: 15px; font-size: 14px; color: #ff9800; display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🎬 Movie House</h2>
+        <p>মুভিটি ডাউনলোড বা দেখতে নিচের বাটনে ক্লিক করে একটি ছোট বিজ্ঞাপন দেখুন।</p>
+        
+        <button id="adBtn" class="btn" onclick="startAd()">▶️ Watch Ad to Unlock Movie</button>
+        <div id="loader" class="loader">⏳ বিজ্ঞাপন লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+        
+        <button id="movieBtn" class="btn btn-green" onclick="openMovie()">⬇️ Download / Watch Movie Now</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        const postId = tg.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get('id') || "2";
+        const finalMovieLink = `https://t.me{postId}`;
+
+        function unlockMovie() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('movieBtn').style.display = 'inline-block';
+        }
+
+        function openMovie() {
+            tg.openTelegramLink(finalMovieLink);
+        }
+
+        function startAd() {
+            document.getElementById('adBtn').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            if (typeof show_12445654 === 'function') {
+                show_12445654().then(() => {
+                    unlockMovie();
+                }).catch(() => {
+                    unlockMovie();
+                });
+            } else {
+                setTimeout(unlockMovie, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
