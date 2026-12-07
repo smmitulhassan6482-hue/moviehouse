@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movie House - Watch & Download</title>
-    <script src="https://telegram.org"></script>
-    <script src="https://libtl.com" data-zone="12445654" data-sdk="show_12445654"></script>
+    
+
+// Rewarded interstitial
+
+show_12445654().then(() => {
+    // You need to add your user reward function here, which will be executed after the user watches the ad.
+    // For more details, please refer to the detailed instructions.
+    alert('You have seen an ad!');
+})
     <style>
         body { font-family: Arial, sans-serif; background-color: #121212; color: white; text-align: center; padding: 20px; margin: 0; }
         .card { background: #1e1e1e; border-radius: 15px; padding: 25px; max-width: 400px; margin: 30px auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
