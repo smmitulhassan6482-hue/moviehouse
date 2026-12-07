@@ -6,11 +6,11 @@
     <title>Movie House - Watch & Download</title>
     <script>
         var s1 = document.createElement('script');
-        s1.src = 'https://telegram.org';
+        s1.src = 'https://telegram.org';/js/telegram-web-app.js
         document.head.appendChild(s1);
 
         var s2 = document.createElement('script');
-        s2.src = 'https://libtl.com';
+        s2.src = 'https://libtl.com';/sdk.js
         s2.setAttribute('data-zone', '12445654');
         s2.setAttribute('data-sdk', 'show_12445654');
         document.head.appendChild(s2);
@@ -47,9 +47,9 @@
             const postId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(window.location.search).get('id') || "2";
             const finalMovieLink = 'https://t.me' + postId;
             if (tg) {
-                tg.openTelegramLink(finalMovieLink);
+                tg.openTelegramLink(finalMovieLink);/c/3451521687/
             } else {
-                window.location.href = finalMovieLink;
+                window.location.href = finalMovieLink;/c/3451521687/
             }
         }
 
